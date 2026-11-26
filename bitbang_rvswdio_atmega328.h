@@ -1,6 +1,4 @@
 // Implementation of platform specific functions in funprog_rvswdio.h
-// #include "funconfig.h"
-
 #ifndef _BITBANG_RVSWDIO_ATMEGA328_H
 #define _BITBANG_RVSWDIO_ATMEGA328_H
 
@@ -12,9 +10,7 @@
 #define SWDIO_T1 2
 #define SWDIO_T2 8
 #define SWDIO_T3 4
-// #define SWDIO_T4 6
-// #define SWDIO_T5 12
-// #define SWDIO_T6 15
+
 #define SWD_T1 1
 #define SWD_T2 2
 #define SWD_T3 8
@@ -100,12 +96,10 @@ static void SendBitRVSWD(struct SWIOState * state, int val)
 
 static int ReadBitRVSWD(struct SWIOState * state)
 {
-	// funPinMode(PIN_SWD, GPIO_CFGLR_IN_FLOAT);
 	GPIO_ConfIn(PIN_SWD);
 
 	GPIO_Clear(PIN_SWC);
 	Delay_Tiny_Inline(state->t1coeff);
-	// int r = !!(funDigitalReadMask(PIN_SWD_MASK));
 	int r = !!(funDigitalRead(PIN_SWD));
 	GPIO_Set(PIN_SWC);
 	Delay_Tiny_Inline(state->t1coeff);
@@ -117,7 +111,6 @@ static void SWDStop(struct SWIOState * state)
 	GPIO_Clear(PIN_SWC);
 	__builtin_avr_delay_cycles(SWD_T4);
 	GPIO_Clear(PIN_SWD);
-	// funPinMode(PIN_SWD_MASK, GPIO_CFGLR_OUT_50Mhz_PP);
 	GPIO_ConfOut(PIN_SWD);
 
 	__builtin_avr_delay_cycles(SWD_T4);
@@ -148,10 +141,8 @@ static void SWDWakeUP(struct SWIOState * state)
 		GPIO_Clear(PIN_SWC);
 		__builtin_avr_delay_cycles(SWD_T4);
 		__builtin_avr_delay_cycles(SWD_T4);
-		// Delay_Tiny_Inline(2);
 		GPIO_Set(PIN_SWC);
 		__builtin_avr_delay_cycles(SWD_T4);
-		// Delay_Tiny_Inline(1);
 	}
 
 	SWDStop(state);

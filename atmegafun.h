@@ -101,8 +101,8 @@
 #define DELAY_MSEC_COUNT(n)         (DELAY_MS_TIME * n)
 #define DELAY_SEC_COUNT(n)          (DELAY_MS_TIME * 1000 * n)
 
-#define Ticks_from_Us(n)	          ((n) * DELAY_US_TIME)
-#define Ticks_from_Ms(n)	          ((n) * DELAY_MS_TIME)
+#define Ticks_from_Us(n)            ((n) * DELAY_US_TIME)
+#define Ticks_from_Ms(n)            ((n) * DELAY_MS_TIME)
 
 void DelaySysTick(uint32_t n);
 

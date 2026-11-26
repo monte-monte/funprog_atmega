@@ -26,7 +26,7 @@
 void VendorCommand(const char * buffer, int len)
 {
   if (len < 6) return;
-
+  // Switching baud rate request
   if (buffer[0] == 'b' || buffer[0 == 'B'])
   {
     char buf[11];
@@ -52,13 +52,6 @@ void VendorCommand(const char * buffer, int len)
     } else {
       _putchar('!');
     }
-    
-    // for (int i = 0; i < 3; i++) {
-    //   funDigitalWrite(PB5, 1);
-    //   _delay_ms(300);
-    //   funDigitalWrite(PB5, 0);
-    //   _delay_ms(300);
-    // }
   }
 }
 

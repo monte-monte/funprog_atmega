@@ -50,16 +50,6 @@ int main() {
 	GPIO_ConfOut(PB5);
 	millis_init();
 	uart_init(UBRR_FROM_BAUD(115200));
-	
-	// while(1) {
-	// 	// printf("hello\r\n");
-	// 	funDigitalWrite(PB5, 1);
-	// 	// Delay_Ms(100);
-	// 	Delay_Us(100);
-	// 	funDigitalWrite(PB5, 0);
-	// 	// Delay_Ms(100);
-	// 	Delay_Us(100);
-	// }
 
 	memset(in_buffer, 0, sizeof(in_buffer));
 	memset(out_buffer, 0, sizeof(out_buffer));

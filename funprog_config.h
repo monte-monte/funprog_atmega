@@ -14,7 +14,7 @@
 #define WEBSOCKET_INTERFACE      0
 #define WEB_INTERFACE            0
 #define BLE_INTERFACE            0
-#define SERIAL_INTERFACE         0
+#define SERIAL_INTERFACE         1
 #define MCO_FUNCTION             0
 
 #define PROGRAMMER_TYPE_UNKNOWN  0
