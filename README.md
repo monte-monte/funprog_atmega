@@ -18,6 +18,12 @@ Once you've flashed it connect SWD and SWCLK (if target needs it) pins. If you u
 
 You will have to find the actual serial device name of your new programmer. Depending on UART adapter and/or OS it can be one of many different names.
 
+### 5V vs 3.3V*
+
+Please note that most of ATMEGA boards that run at 16MHz (which is required for this firmware to work) are working at 5V. And many WCH chips can only handle 3.3V on VCC and GPIO pins. As I was developing and testing this firmware I was running all my target boards at 3.3V and at the same time having 5V on GPIOs from ATMEGA. This made no impact, as far as a relatively brief test could tell, but please be aware that this is NOT RECOMMENDED and could potentially damage the chip you are programming. The one simple solution that can possibly mitigate the risk of damaging programming pins of 3.3V target is to use 1K inline resistors on both SWD and SWCLK lines (where applicable). Other choices are - making a proper level-shifter or modifying your ATMEGA board to run at 3.3V.
+
+\**thanks Willmore*
+
 ## To build
 
 First you need to get a copy of ch32fun as a submodule by doing ``git submodule update --init``. It contains common programmer logic for funprog.
