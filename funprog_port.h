@@ -55,4 +55,8 @@ void VendorCommand(const char * buffer, int len)
   }
 }
 
+static void ExitProgrammer()
+{
+}
+
 #endif

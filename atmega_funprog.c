@@ -10,10 +10,10 @@ uint32_t transmission_timeout;
 
 #define TIMEOUT_DELAY             1000
 
-#define PIN_SWD                   PB0
-#define PIN_SWC                   PB1
+#define PIN_SWD                   PB0 /*D8*/
+#define PIN_SWC                   PB1 /*D9*/
 
-#define STATUS_LED                PB5
+#define STATUS_LED                PB5 /*D13*/
 
 #ifdef STATUS_LED
 #define STATUS_LED_ON_POLARITY    1
@@ -59,15 +59,16 @@ int main() {
 	while(1) {
 wait:
 		in_buffer[0] = _getchar();
+		in_buffer[1] = _getchar();
 		// minichlink puts buffer size into first byte, since maximum buffer size is 256+8
 		// we can't fit the maximum value into one byte. This is why we make minimum packet size
 		// 8 byte and substract it plus 1 byte from the size. So if in_buffer[0] == 0, this means
 		// that there we need to read 8 more bytes of data, and the final length of received buffer
 		// will be 9 bytes (including first byte that contains this very value).
-		uint16_t len = in_buffer[0] + 9;
-		for (uint16_t i = 1; i < len; i++) {
+		uint16_t len = in_buffer[0]<<8 | in_buffer[1];
+		for (uint16_t i = 0; i < len; i++) {
 			// in_buffer[i] = _getchar(); // This blocks until all bytes received
-			if (read_uart_with_timeout(in_buffer+i, 5000)) {
+			if (read_uart_with_timeout(in_buffer+2+i, 5000)) {
 				uart_change_baud(UBRR_FROM_BAUD(115200)); // In case baud rate was changed by request
 				goto wait; // This allows falling back if host disconnected.
 			}
@@ -75,7 +76,9 @@ wait:
 			// serial is opened anyway.
 		}
 
-		HandleCommandBuffer(in_buffer, len, out_buffer, sizeof(out_buffer)-1);
-		_write(0, (char*)out_buffer, out_buffer[0]+1);
+		int ret = HandleCommandBuffer(in_buffer+2, len, out_buffer+2, sizeof(out_buffer)-2);
+		out_buffer[0] = ret>>8;
+		out_buffer[1] = ret;
+		_write(0, (char*)out_buffer, ret+2);
 	}
 }
