@@ -38,6 +38,7 @@ void VendorCommand(const char * buffer, int len)
     if (new_baud == 115200) {
       _putchar('?');
       _getchar();
+      UCSR0A |= 1 << TXC0;
       _putchar('!');
       while (!(UCSR0A & (1 << TXC0)));
       UBRR0L = 16;
@@ -45,6 +46,7 @@ void VendorCommand(const char * buffer, int len)
     } else if (new_baud == 500000) {
       _putchar('?');
       _getchar();
+      UCSR0A |= 1 << TXC0;
       _putchar('!');
       while (!(UCSR0A & (1<<TXC0)));
       UBRR0L = 3;
